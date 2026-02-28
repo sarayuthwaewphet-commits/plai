@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Memory Map</title>
+
+<style>
+body {
+  font-family: "Prompt", sans-serif;
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
+}
+
+.container {
+  background:#fff;
+  padding:30px;
+  border-radius:15px;
+  width:320px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  text-align:center;
+}
+
+input {
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+button {
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  background:#6a4fb3;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover {
+  background:#563d99;
+}
+
+.switch {
+  margin-top:15px;
+  font-size:14px;
+  cursor:pointer;
+  color:#6a4fb3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2 id="formTitle">เข้าสู่ระบบ</h2>
+
+  <input type="text" id="username" placeholder="ชื่อผู้ใช้">
+  <input type="password" id="password" placeholder="รหัสผ่าน">
+
+  <button onclick="handleAuth()">เข้าสู่ระบบ</button>
+
+  <div class="switch" onclick="toggleMode()">
+    ยังไม่มีบัญชี? สมัครสมาชิก
+  </div>
+</div>
+
+<script>
+let isLogin = true;
+
+function toggleMode(){
+  isLogin = !isLogin;
+  document.getElementById("formTitle").innerText =
+    isLogin ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
+
+  document.querySelector("button").innerText =
+    isLogin ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
+
+  document.querySelector(".switch").innerText =
+    isLogin ? "ยังไม่มีบัญชี? สมัครสมาชิก" : "มีบัญชีแล้ว? เข้าสู่ระบบ";
+}
+
+// เข้ารหัสแบบ Base64
+function encrypt(password){
+  return btoa(password);
+}
+
+function handleAuth(){
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  if(!username || !password){
+    alert("กรุณากรอกข้อมูลให้ครบ");
+    return;
+  }
+
+  let users = JSON.parse(localStorage.getItem("users")) || {};
+
+  if(isLogin){
+
+    if(!users[username]){
+      alert("ไม่พบผู้ใช้นี้");
+      return;
+    }
+
+    if(users[username] !== encrypt(password)){
+      alert("รหัสผ่านไม่ถูกต้อง");
+      return;
+    }
+
+    localStorage.setItem("loggedInUser", username);
+    window.location.href = "home.html";
+
+  } else {
+
+    if(users[username]){
+      alert("ชื่อผู้ใช้นี้ถูกใช้แล้ว");
+      return;
+    }
+
+    users[username] = encrypt(password);
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("สมัครสมาชิกสำเร็จ 🎉 กรุณาเข้าสู่ระบบ");
+    toggleMode();
+  }
+}// ถ้ามาจาก index แบบสมัครสมาชิก
+const urlParams = new URLSearchParams(window.location.search);
+if(urlParams.get("mode") === "register"){
+  toggleMode();
+}
+</script>
+
+</body>
+</html>

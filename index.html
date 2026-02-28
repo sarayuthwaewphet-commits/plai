@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Map</title>
+
+<style>
+body{
+  margin:0;
+  font-family:"Prompt",sans-serif;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:40px;
+  margin-bottom:10px;
+}
+
+.hero p{
+  font-size:18px;
+  margin-bottom:30px;
+}
+
+button{
+  padding:10px 20px;
+  margin:10px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+  background:white;
+  color:#6a4fb3;
+  font-weight:bold;
+}
+
+button:hover{
+  background:#eee;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>🗺️ Memory Map</h1>
+    <p>บันทึกความทรงจำของคุณไว้บนแผนที่</p>
+
+    <div class="nav">
+        <button onclick="goLogin()">เข้าสู่ระบบ</button>
+        <button onclick="goRegister()">สมัครสมาชิก</button>
+    </div>
+</div>
+
+<script>
+// ถ้าล็อกอินอยู่แล้ว → เข้า home อัตโนมัติ
+const user = localStorage.getItem("loggedInUser");
+if(user){
+  window.location.href = "home.html";
+}
+
+function goLogin(){
+  window.location.href = "login.html";
+}
+
+function goRegister(){
+  window.location.href = "login.html?mode=register";
+}
+</script>
+
+</body>
+</html>
